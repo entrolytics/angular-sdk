@@ -1,0 +1,84 @@
+{
+  "name": "@entrolytics/angular-sdk",
+  "version": "2.2.0",
+  "description": "Angular SDK for Entrolytics - First-party growth analytics for the edge",
+  "keywords": [
+    "analytics",
+    "angular",
+    "entrolytics",
+    "rxjs",
+    "spa",
+    "tracking",
+    "web-analytics"
+  ],
+  "homepage": "https://entrolytics.click",
+  "bugs": {
+    "url": "https://github.com/entrolytics/angular-sdk/issues"
+  },
+  "license": "MIT",
+  "author": "Entrolytics <hey@entrolytics.click>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/entrolytics/angular-sdk",
+    "directory": "packages/sdk/angular"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "vp pack --watch",
+    "build": "vp pack",
+    "check": "vp check",
+    "lint": "vp lint --fix . && vp fmt --write .",
+    "lint:check": "vp lint . && vp fmt --check .",
+    "lint:fix-unsafe": "vp lint -f stylish --import-plugin --type-aware --type-check --vitest-plugin --fix --fix-suggestions --fix-dangerously src/",
+    "format": "vp fmt --write .",
+    "typecheck": "tsgo --noEmit",
+    "test": "vp test run",
+    "test:watch": "vp test watch",
+    "prepublishOnly": "vp run build"
+  },
+  "devDependencies": {
+    "@angular/animations": "^22.0.6",
+    "@angular/common": "^22.0.6",
+    "@angular/core": "^22.0.6",
+    "@angular/router": "^22.0.6",
+    "@typescript/native-preview": "latest",
+    "rxjs": "^7.8.2",
+    "typescript": "^7.0.2",
+    "vite-plus": "latest",
+    "vitest": "npm:@voidzero-dev/vite-plus-test@^0.1.24"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=21.1.4",
+    "@angular/core": ">=21.1.4",
+    "rxjs": ">=7.8.2"
+  },
+  "engines": {
+    "node": ">=24.x"
+  },
+  "packageManager": "pnpm@11.1.3",
+  "pnpm": {
+    "overrides": {
+      "vite": "npm:@voidzero-dev/vite-plus-core@latest",
+      "vitest": "npm:@voidzero-dev/vite-plus-test@latest"
+    }
+  }
+}
