@@ -11,6 +11,7 @@ export default defineConfig({
     treeshake: true,
     minify: false,
     deps: {
+      resolveDepSubpath: true,
       neverBundle: ["@angular/core", "@angular/common", "@angular/router", "rxjs"],
     },
   },
