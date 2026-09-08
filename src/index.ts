@@ -1,10 +1,10 @@
-import type { HttpClient } from "@angular/common/http";
-import { Injectable } from "@angular/core";
+import { HttpClient, HttpClientModule } from "@angular/common/http";
+import { Inject, Injectable } from "@angular/core";
 import type { Observable } from "rxjs";
 
 export interface EntrolyticsConfig {
   endpoint: string;
-  apiKey: string;
+  clientKey: string;
   websiteId: string;
   consentGranted?: boolean;
   debug?: boolean;
@@ -26,8 +26,16 @@ type AngularWindow = Window & {
   };
 };
 
-const VISITOR_STORAGE_KEY = "entrolytics:visitorId";
 const SESSION_STORAGE_KEY = "entrolytics:sessionId";
+const SESSION_IDLE_MS = 30 * 60 * 1000;
+
+interface EntrolyticsHttpClient {
+  post: (
+    url: string,
+    body: unknown,
+    options: { headers: Record<string, string> },
+  ) => Observable<unknown>;
+}
 
 function createUuid(): string {
   return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (char) => {
@@ -43,8 +51,10 @@ function createUuid(): string {
 export class EntrolyticsService {
   private config!: EntrolyticsConfig;
   private initialized = false;
+  private visitorDay?: string;
+  private visitorId?: string;
 
-  constructor(private http: HttpClient) {}
+  constructor(@Inject(HttpClient) private http: EntrolyticsHttpClient) {}
 
   initialize(config: EntrolyticsConfig): void {
     this.config = config;
@@ -62,6 +72,7 @@ export class EntrolyticsService {
 
     const payload = {
       websiteId: this.config.websiteId,
+      clientKey: this.config.clientKey,
       eventId: createUuid(),
       consent: this.config.consentGranted === true,
       sessionId: this.getSessionId(),
@@ -83,10 +94,9 @@ export class EntrolyticsService {
       console.log("Tracking event:", payload);
     }
 
-    return this.http.post<unknown>(`${this.config.endpoint}/collect`, payload, {
+    return this.http.post(`${this.config.endpoint}/collect`, payload, {
       headers: {
         "Content-Type": "application/json",
-        "x-api-key": this.config.apiKey,
       },
     });
   }
@@ -181,18 +191,12 @@ export class EntrolyticsService {
   }
 
   private getVisitorId(): string {
-    if (typeof window === "undefined") {
-      return createUuid();
+    const currentDay = new Date().toISOString().slice(0, 10);
+    if (!this.visitorId || this.visitorDay !== currentDay) {
+      this.visitorDay = currentDay;
+      this.visitorId = createUuid();
     }
-
-    const existingVisitorId = window.localStorage.getItem(VISITOR_STORAGE_KEY);
-    if (existingVisitorId) {
-      return existingVisitorId;
-    }
-
-    const visitorId = createUuid();
-    window.localStorage.setItem(VISITOR_STORAGE_KEY, visitorId);
-    return visitorId;
+    return this.visitorId;
   }
 
   private getSessionId(): string {
@@ -200,18 +204,43 @@ export class EntrolyticsService {
       return createUuid();
     }
 
-    const existingSessionId = window.sessionStorage.getItem(SESSION_STORAGE_KEY);
-    if (existingSessionId) {
-      return existingSessionId;
+    const now = Date.now();
+    try {
+      const stored = JSON.parse(
+        window.sessionStorage.getItem(SESSION_STORAGE_KEY) ?? "null",
+      ) as unknown;
+      if (
+        typeof stored === "object" &&
+        stored !== null &&
+        "id" in stored &&
+        "lastActivity" in stored &&
+        typeof stored.id === "string" &&
+        typeof stored.lastActivity === "number" &&
+        now - stored.lastActivity < SESSION_IDLE_MS
+      ) {
+        window.sessionStorage.setItem(
+          SESSION_STORAGE_KEY,
+          JSON.stringify({ id: stored.id, lastActivity: now }),
+        );
+        return stored.id;
+      }
+    } catch {
+      // Storage can be unavailable; generate an in-memory session.
     }
 
     const sessionId = createUuid();
-    window.sessionStorage.setItem(SESSION_STORAGE_KEY, sessionId);
+    try {
+      window.sessionStorage.setItem(
+        SESSION_STORAGE_KEY,
+        JSON.stringify({ id: sessionId, lastActivity: now }),
+      );
+    } catch {
+      // Storage can be unavailable; return the generated session.
+    }
     return sessionId;
   }
 }
 
-import { HttpClientModule } from "@angular/common/http";
 // Angular module for easy setup
 import { type ModuleWithProviders, NgModule } from "@angular/core";
 
