@@ -1,7 +1,7 @@
 import "@angular/compiler";
 
 import { of } from "rxjs";
-import { beforeEach, describe, expect, it } from "vite-plus/test";
+import { beforeEach, describe, expect, it } from "vitest";
 
 import { EntrolyticsService } from "./index";
 

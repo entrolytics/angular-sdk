@@ -43,26 +43,28 @@
     "access": "public"
   },
   "scripts": {
-    "dev": "vp pack --watch",
-    "build": "vp pack",
-    "check": "vp check",
-    "lint": "vp lint --fix . && vp fmt --write .",
-    "lint:check": "vp lint . && vp fmt --check .",
-    "lint:fix-unsafe": "vp lint -f stylish --import-plugin --type-aware --type-check --vitest-plugin --fix --fix-suggestions --fix-dangerously src/",
-    "format": "vp fmt --write .",
+    "dev": "tsdown --watch",
+    "build": "tsdown",
+    "check": "tsc --noEmit",
+    "lint": "oxlint --fix . && oxfmt --write .",
+    "lint:check": "oxlint . && oxfmt --check .",
+    "lint:fix-unsafe": "oxlint -f stylish --import-plugin --type-aware --type-check --vitest-plugin --fix --fix-suggestions --fix-dangerously src/",
+    "format": "oxfmt --write .",
     "typecheck": "tsc --noEmit",
-    "test": "vp test run",
-    "test:watch": "vp test watch",
-    "prepublishOnly": "vp run build"
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "prepublishOnly": "pnpm build"
   },
   "devDependencies": {
     "@angular/common": "^22.1.5",
     "@angular/compiler": "^22.1.5",
     "@angular/core": "^22.1.5",
+    "oxfmt": "^0.67.0",
+    "oxlint": "^1.82.0",
     "rxjs": "^7.8.2",
+    "tsdown": "^0.23.0",
     "typescript": "next",
-    "vite": "catalog:",
-    "vite-plus": "catalog:"
+    "vitest": "^5.0.0"
   },
   "peerDependencies": {
     "@angular/common": ">=21.1.4",
