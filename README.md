@@ -32,7 +32,7 @@ import { EntrolyticsModule } from "@entrolytics/angular-sdk";
   imports: [
     // ... other imports
     EntrolyticsModule.forRoot({
-      endpoint: "https://entrolytics.click",
+      endpoint: "https://entrolytics.dev",
       apiKey: "your-api-key",
       websiteId: "your-website-id",
       debug: true, // optional
@@ -73,7 +73,7 @@ Initialize the SDK with your configuration.
 
 ```typescript
 this.entrolytics.initialize({
-  endpoint: "https://entrolytics.click",
+  endpoint: "https://entrolytics.dev",
   apiKey: "your-api-key",
   websiteId: "your-website-id",
   debug: true,
@@ -159,7 +159,7 @@ export class AppComponent implements OnInit {
 
   ngOnInit() {
     this.entrolytics.initialize({
-      endpoint: "https://entrolytics.click",
+      endpoint: "https://entrolytics.dev",
       apiKey: "your-api-key",
       websiteId: "your-website-id",
     });
