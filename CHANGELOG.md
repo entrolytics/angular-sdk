@@ -5,6 +5,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-11-26
+
 ### Changed
 
 - The README examples, package homepage and contact address use the production domain
@@ -12,3 +14,6 @@ All notable changes to this project are documented in this file. The format foll
 - Built and tested against Angular 22.3; the supported peer range (`>=21.1.4`) is unchanged.
 - Dependencies updated to their latest releases; the toolchain moved to tsdown, the oxc tools and
   pnpm 12.23.
+
+[Unreleased]: https://github.com/entrolytics/angular-sdk/compare/v3.0.2...HEAD
+[3.0.2]: https://github.com/entrolytics/angular-sdk/releases/tag/v3.0.2

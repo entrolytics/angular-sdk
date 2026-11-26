@@ -1,6 +1,6 @@
 {
   "name": "@entrolytics/angular-sdk",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "Angular SDK for Entrolytics - First-party growth analytics for the edge",
   "keywords": [
     "analytics",
