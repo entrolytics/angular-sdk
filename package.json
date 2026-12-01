@@ -48,23 +48,19 @@
     "check": "tsc --noEmit",
     "lint": "oxlint --fix . && oxfmt --write .",
     "lint:check": "oxlint . && oxfmt --check .",
-    "lint:fix-unsafe": "oxlint -f stylish --import-plugin --type-aware --type-check --vitest-plugin --fix --fix-suggestions --fix-dangerously src/",
+    "lint:fix-unsafe": "oxlint -f stylish --import-plugin --type-aware --type-check --fix --fix-suggestions --fix-dangerously src/",
     "format": "oxfmt --write .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest watch",
     "prepublishOnly": "pnpm build"
   },
   "devDependencies": {
     "@angular/common": "^22.3.0",
-    "@angular/compiler": "^22.3.0",
     "@angular/core": "^22.3.0",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
     "rxjs": "^7.8.2",
     "tsdown": "^0.23.7",
-    "typescript": "next",
-    "vitest": "^5.1.2"
+    "typescript": "next"
   },
   "peerDependencies": {
     "@angular/common": ">=21.1.4",
