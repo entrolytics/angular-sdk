@@ -54,12 +54,12 @@
     "prepublishOnly": "pnpm build"
   },
   "devDependencies": {
-    "@angular/common": "^22.3.0",
-    "@angular/core": "^22.3.0",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
+    "@angular/common": "^22.3.3",
+    "@angular/core": "^22.3.3",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "rxjs": "^7.8.2",
-    "tsdown": "^0.23.7",
+    "tsdown": "^0.23.10",
     "typescript": "next"
   },
   "peerDependencies": {
@@ -70,5 +70,5 @@
   "engines": {
     "node": ">=24.22.3"
   },
-  "packageManager": "pnpm@12.24.0"
+  "packageManager": "pnpm@12.29.0"
 }
